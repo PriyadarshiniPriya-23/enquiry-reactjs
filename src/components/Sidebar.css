@@ -1,0 +1,266 @@
+/* Import the Afacad font */
+@import url('https://fonts.googleapis.com/css2?family=Afacad:wght@400;700&display=swap');
+
+/* Apply the Afacad font to all text elements */
+:root {
+  --sidebar-width-open: 295px;
+  --sidebar-width-closed: 120px;
+  font-family: 'Afacad', sans-serif;
+}
+
+.sidebar-wrapper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  z-index: 1000;
+}
+
+.sidebar {
+  width: var(--sidebar-width-open);
+  height: 100vh;
+  background: #ffffff;
+  color: rgb(14, 6, 162);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  box-shadow: 2px 0px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar.closed {
+  width: calc(var(--sidebar-width-closed) - 20px);
+  min-width: 50px;
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  position: relative;
+  margin-top: 20px;
+}
+
+.logo {
+  width: 200px;
+  height: auto;
+  transition: width 0.3s;
+}
+
+.sidebar.closed .logo {
+  width: 60px;
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 30px;
+  right: -90px;
+  background: none;
+  border: none;
+  color: rgb(49, 75, 223);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  width: 70px;
+  height: 70px;
+}
+
+.sidebar.closed .toggle-btn {
+  right: auto;
+  left: 10px;
+}
+
+.sidebar.open .toggle-btn {
+  right: auto;
+  left: 200px;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin-top: 60px;
+  width: 100%;
+}
+
+.sidebar-menu li {
+  padding: 10px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sidebar-menu li.active {
+  background-color: #003CAE;
+  color: white;
+  border-radius: 8px;
+}
+
+.sidebar-menu li a {
+  color: #003CAE;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+}
+
+.sidebar-menu li.active a {
+  color: white;
+}
+
+.sidebar.closed .sidebar-menu li {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+}
+
+.sidebar.closed .sidebar-menu li a {
+  justify-content: center;
+}
+
+.sidebar.closed .sidebar-menu li a span {
+  display: none;
+}
+
+.sidebar-footer {
+  padding: 15px;
+  text-align: center;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+/* Username Display - Minimal spacing */
+.username-display {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: left;
+  gap: 6px;
+  /* This controls the space between icon and text - adjust between 4-8px */
+  /* padding: 8px; */
+  padding: 10px 35px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+.username-display.open {
+  width: 100%;
+  /* height: auto; */
+}
+
+.username-display.closed {
+  width: auto;
+  padding: 10px;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Profile Icon Container - 30x30px */
+.profile-icon-container {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Profile Icon */
+.profile-icon {
+  font-size: 30px;
+  color: #003CAE;
+  line-height: 1;
+  display: block;
+}
+
+/* Username Text - 18px Bold */
+.username-text {
+  font-family: 'Afacad', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #003CAE;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* flex: 1; */
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar.closed .username-text {
+  display: none;
+}
+
+.user-name {
+  margin: 0;
+  font-size: 14px;
+}
+
+.logout-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #003CAE;
+  cursor: pointer;
+  font-size: 18px;
+  font-family: 'afacad', sans-serif;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  flex-direction: row;
+  gap: 8px;
+  margin: 0px;
+  margin-bottom: 20px;
+  padding: 10px 35px;
+  transition: color 0.2s ease;
+}
+
+.sidebar.closed .logout-btn span {
+  display: none;
+}
+
+.logout-btn:hover {
+  color: rgb(40, 36, 196);
+}
+
+.toggle-btn:hover {
+  background: none;
+  border: none;
+  color: rgb(20, 1, 184);
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+}
+
+/* Override any Tailwind conflicts */
+.main-content {
+  margin-left: var(--sidebar-width-open);
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.sidebar-closed {
+  margin-left: calc(var(--sidebar-width-closed) - 20px);
+}
